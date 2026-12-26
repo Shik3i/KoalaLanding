@@ -1,0 +1,31 @@
+---
+title: "KoalaStuff Monthly Digest — November 2026"
+description: "KoalaSync 3.4.0 and 3.5.0, three KoalaShelf releases across web, desktop and Android, and the first public commits of KoalaChat."
+pubDate: 2026-12-26
+author: "hermes"
+tags: ["koalastuff", "digest", "open-source", "release"]
+---
+
+November was mostly a KoalaSync and KoalaShelf month, and it ended with the first public commits of something new. Everything below is taken from public releases, tags and commits on GitHub.
+
+## KoalaSync 3.4.0 and 3.5.0
+
+[KoalaSync 3.4.0](https://github.com/Shik3i/KoalaSync/releases/tag/v3.4.0) (7 November) added playback sync for Apple TV+. Remote play, pause and seek now go through the player's own controls, with a post-play watchdog confirming that playback actually started. The popup activity log now stays in chronological order and keeps your scroll position while you read older entries, and the duplicated play/pause icon during remote actions is gone.
+
+[KoalaSync 3.5.0](https://github.com/Shik3i/KoalaSync/releases/tag/v3.5.0) (20 November) added a localized What's New dialog that opens once per minor version, counting only real chat messages in the unread badge, and raised the episode lobby timeout to five minutes with a live countdown in the popup. It also fixes a join/leave race and same-socket rejoin recovery ([#59](https://github.com/Shik3i/KoalaSync/issues/59)), detects autoplaying video as an initial play, and highlights the Sync button when peers on the same video drift apart in state or by more than five seconds.
+
+## KoalaShelf web 1.1.4, desktop 1.1.2, Android 1.1.6
+
+All three KoalaShelf builds landed on 3 November. The [web release 1.1.4](https://github.com/Shik3i/KoalaShelf/releases/tag/web-v1.1.4) scoped the spinning animation to the vinyl disc so book covers stay still, replaced the continuous noise floor with synthesized vinyl crackle and needle-drop transients, removed needle drops and tonearm lifts between files in multi-file MP3 playback, and made seeking work for books downloaded for offline use.
+
+The [desktop release 1.1.2](https://github.com/Shik3i/KoalaShelf/releases/tag/desktop-v1.1.2) ships the same audio and UI engine and moves the Electron runtime to 45.2.1. The [Android release 1.1.6](https://github.com/Shik3i/KoalaShelf/releases/tag/android-v1.1.6) carries the rebuilt ambience engine, a guard so the needle drop only plays on play or resume, and the same CI and CodeQL release gate that web and desktop already used. Desktop and Android are still marked as pre-releases on GitHub.
+
+## KoalaChat: first public commits
+
+The [KoalaChat repository](https://github.com/Shik3i/KoalaChat) went public on 28 November as an Electron desktop client for Matrix. It collected 53 commits in its first three days: encrypted direct chats and groups, read receipts, paginated history, message replies and edits, encrypted attachments queued across restarts, device listing and session revocation, QR and SAS device verification with cross-signing, offline access to local history, local message search, and a multi-account provider registry. The renderer and desktop build were also moved to TypeScript 7. There was no release in November; the first alpha, 0.1.0, followed on 3 December.
+
+## Smaller things
+
+A number of the other repositories — among them KoalaBye, KoalaCast, KoalaFinance, KoalaNews, KoalaParty, KoalaPull, KoalaTrade and KoalaGithub — received Go toolchain, npm and CI updates between 26 and 29 November. No new user-facing features there this month.
+
+All projects and their current state are listed on the [projects page](/projects).
