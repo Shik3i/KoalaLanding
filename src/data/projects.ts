@@ -1936,11 +1936,10 @@ export const projects: Project[] = [
       uk: 'Більшість розширень для знімків екрана завантажують зображення на сторонні сервери або збирають аналітику. Я створив KoalaShot, щоб усі знімки та редагування залишалися виключно на локальному пристрої без акаунтів чи хмари.',
     },
     technologies: ['JavaScript', 'WebExtensions API', 'Canvas API'],
-    tags: ['JavaScript', 'WebExtensions API', 'Canvas API', 'Chrome Extension', 'Firefox Addon', 'Privacy-first', 'Screenshot', 'Editor', 'Open Source', 'Local-first'],
+    tags: ['JavaScript', 'WebExtensions API', 'Canvas API', 'Chrome Extension', 'Privacy-first', 'Screenshot', 'Editor', 'Open Source', 'Local-first'],
     links: {
       github: 'https://github.com/Shik3i/KoalaShot',
       chrome: 'https://chromewebstore.google.com/detail/koalashot/ohdhaimfgkjcnggkhggomgajclnhhbfk',
-      firefox: 'https://addons.mozilla.org/firefox/addon/koalashot/',
     },
     assets: {
       icon: '/assets/projects/koalashot/icon.png',
