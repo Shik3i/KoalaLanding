@@ -8,6 +8,7 @@ const blogCollection = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.date(),
+    updatedDate: z.date().optional(),
     canonicalUrl: z.url().optional(),
     author: z.string().default('Timo'),
     tags: z.array(z.string()).default([]),

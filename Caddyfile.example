@@ -9,7 +9,9 @@ test.koalastuff.net {
 	try_files {path} {path}/index.html {path}.html {path}/
 	
 	file_server {
-		hide .*
+		# `hide .*` would also hide /.well-known/ (RFC 8615: security.txt, ACME, app links).
+		# Hide only the dotfiles that must never be served.
+		hide .git* .env* .htaccess .DS_Store
 		precompressed zstd br gzip 
 	}
 

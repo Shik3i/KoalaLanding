@@ -28,6 +28,7 @@ const canonicalPath = getLocalePath(locale, `blog/${entry.id}`);
   locale={locale}
   canonicalPath={canonicalPath}
   pubDate={entry.data.pubDate}
+  modifiedDate={entry.data.updatedDate}
   author={entry.data.author}
   ogImage={`/og/${entry.id}.png`}
   headings={headings}

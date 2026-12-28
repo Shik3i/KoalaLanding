@@ -47,7 +47,12 @@ const jsonLdData = {
     ...(project.links.github ? { "codeRepository": project.links.github } : {}),
     ...(project.links.chrome || project.links.firefox || project.links.website ? {
       "downloadUrl": project.links.chrome || project.links.firefox || project.links.website
-    } : {})
+    } : {}),
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
   }))
 };
 ---

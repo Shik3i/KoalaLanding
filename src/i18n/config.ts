@@ -24,6 +24,32 @@ export const localeNames: Record<Locale, string> = {
   uk: '🇺🇦 Українська',
 };
 
+// Open Graph expects language_TERRITORY (e.g. en_US); hreflang uses the bare language code.
+export const ogLocales: Record<Locale, string> = {
+  en: 'en_US',
+  de: 'de_DE',
+  fr: 'fr_FR',
+  es: 'es_ES',
+  it: 'it_IT',
+  nl: 'nl_NL',
+  pl: 'pl_PL',
+  pt: 'pt_PT',
+  'pt-BR': 'pt_BR',
+  tr: 'tr_TR',
+  ru: 'ru_RU',
+  ja: 'ja_JP',
+  ko: 'ko_KR',
+  zh: 'zh_CN',
+  uk: 'uk_UA',
+};
+
+// Astro builds every page as a directory with index.html, so the served URL (and the one in
+// sitemap.xml, RSS and llms.txt) ends in a slash. Canonical and hreflang must use the same form.
+export function withTrailingSlash(path: string): string {
+  const clean = path.replace(/^\/+|\/+$/g, '');
+  return clean ? `/${clean}/` : '/';
+}
+
 export const localeLangCodes: Record<Locale, string> = {
   en: 'en',
   de: 'de',

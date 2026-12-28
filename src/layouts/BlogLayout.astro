@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { Locale } from '../i18n/config';
 import { loadTranslations } from '../i18n/utils';
-import { getLocalePath, localeLangCodes } from '../i18n/config';
+import { getLocalePath, localeLangCodes, withTrailingSlash } from '../i18n/config';
 
 export interface Props {
   title: string;
@@ -14,15 +14,16 @@ export interface Props {
   pubDate?: Date;
   author?: string;
   ogImage?: string;
+  modifiedDate?: Date;
   headings?: { depth: number; slug: string; text: string }[];
 }
 
-const { title, description, locale, canonicalPath, pubDate, author, ogImage, headings = [] } = Astro.props;
+const { title, description, locale, canonicalPath, pubDate, author, ogImage, modifiedDate, headings = [] } = Astro.props;
 const tr = await loadTranslations(locale);
 const langCode = localeLangCodes[locale];
 const siteUrl = 'https://koalastuff.net';
 const ogImageUrl = `${siteUrl}${ogImage || '/assets/brand/og-preview.png'}`;
-const canonicalUrl = `${siteUrl}${canonicalPath}`.replace(/\/$/, '') || siteUrl;
+const canonicalUrl = `${siteUrl}${withTrailingSlash(canonicalPath)}`;
 ---
 
 <BaseLayout
@@ -31,6 +32,10 @@ const canonicalUrl = `${siteUrl}${canonicalPath}`.replace(/\/$/, '') || siteUrl;
   locale={locale}
   canonicalPath={canonicalPath}
   ogImage={ogImage}
+  ogImageAlt={title}
+  ogType="article"
+  publishedTime={pubDate}
+  modifiedTime={modifiedDate ?? pubDate}
 >
   <Header locale={locale} translations={tr} currentPath={canonicalPath} />
 
@@ -111,6 +116,7 @@ const canonicalUrl = `${siteUrl}${canonicalPath}`.replace(/\/$/, '') || siteUrl;
         "headline": title,
         "description": description,
         "datePublished": pubDate ? pubDate.toISOString() : undefined,
+        "dateModified": modifiedDate ? modifiedDate.toISOString() : (pubDate ? pubDate.toISOString() : undefined),
         "author": {
           "@type": "Person",
           "@id": "https://koalastuff.net/#person",
@@ -128,7 +134,7 @@ const canonicalUrl = `${siteUrl}${canonicalPath}`.replace(/\/$/, '') || siteUrl;
           "name": "KoalaStuff",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://koalastuff.net/favicon.svg"
+            "url": "https://koalastuff.net/assets/brand/koalastuff-logo-512.png"
           }
         },
         "inLanguage": langCode,
