@@ -1939,7 +1939,7 @@ export const projects: Project[] = [
     tags: ['JavaScript', 'WebExtensions API', 'Canvas API', 'Chrome Extension', 'Privacy-first', 'Screenshot', 'Editor', 'Open Source', 'Local-first'],
     links: {
       github: 'https://github.com/Shik3i/KoalaShot',
-      chrome: 'https://chromewebstore.google.com/detail/koalashot/ohdhaimfgkjcnggkhggomgajclnhhbfk',
+      chrome: 'https://chromewebstore.google.com/detail/koalashot-%E2%80%93-full-page-scr/gjlfmemgdchdmnnggnjpcgmofbhlcdoe',
     },
     assets: {
       icon: '/assets/projects/koalashot/icon.png',
